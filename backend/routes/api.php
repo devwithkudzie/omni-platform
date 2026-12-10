@@ -1,7 +1,9 @@
 <?php
 
+use OmniContact\Controllers\AccountController;
 use OmniContact\Controllers\AuthController;
 use OmniContact\Controllers\ContactController;
+use OmniContact\Controllers\CopyController;
 use OmniContact\Controllers\MediaController;
 use OmniContact\Controllers\PostController;
 use OmniContact\Controllers\SocialController;
@@ -39,6 +41,18 @@ return [
         'pattern' => '#^/api/v1/auth/me$#',
         'handler' => [AuthController::class, 'me'],
     ],
+    // Sign-in steps after the password (temporary password, two-factor).
+    ['method' => 'POST', 'pattern' => '#^/api/v1/auth/first-password$#', 'handler' => [AuthController::class, 'firstPassword']],
+    ['method' => 'POST', 'pattern' => '#^/api/v1/auth/mfa/setup$#', 'handler' => [AuthController::class, 'mfaSetup']],
+    ['method' => 'POST', 'pattern' => '#^/api/v1/auth/mfa/confirm$#', 'handler' => [AuthController::class, 'mfaConfirm']],
+    ['method' => 'POST', 'pattern' => '#^/api/v1/auth/mfa/verify$#', 'handler' => [AuthController::class, 'mfaVerify']],
+    // Administration › Settings (the signed-in admin's own account).
+    ['method' => 'GET', 'pattern' => '#^/api/v1/account$#', 'handler' => [AccountController::class, 'show']],
+    ['method' => 'PUT', 'pattern' => '#^/api/v1/account$#', 'handler' => [AccountController::class, 'update']],
+    ['method' => 'POST', 'pattern' => '#^/api/v1/account/password$#', 'handler' => [AccountController::class, 'password']],
+    ['method' => 'POST', 'pattern' => '#^/api/v1/account/mfa/setup$#', 'handler' => [AccountController::class, 'mfaSetup']],
+    ['method' => 'POST', 'pattern' => '#^/api/v1/account/mfa/confirm$#', 'handler' => [AccountController::class, 'mfaConfirm']],
+    ['method' => 'POST', 'pattern' => '#^/api/v1/account/mfa/disable$#', 'handler' => [AccountController::class, 'mfaDisable']],
     [
         'method' => 'GET',
         'pattern' => '#^/api/v1/public/posts$#',
@@ -75,6 +89,22 @@ return [
         'handler' => [PostController::class, 'adminApproval'],
     ],
     [
+        'method' => 'GET',
+        'pattern' => '#^/api/v1/public/copy$#',
+        'handler' => [CopyController::class, 'publicIndex'],
+    ],
+    [
+        'method' => 'GET',
+        'pattern' => '#^/api/v1/admin/copy$#',
+        'handler' => [CopyController::class, 'adminIndex'],
+    ],
+    [
+        'method' => 'PUT',
+        'pattern' => '#^/api/v1/admin/copy$#',
+        'handler' => [CopyController::class, 'adminSave'],
+    ],
+    ['method' => 'POST', 'pattern' => '#^/api/v1/admin/copy/image$#', 'handler' => [CopyController::class, 'uploadImage']],
+    [
         'method' => 'POST',
         'pattern' => '#^/api/v1/admin/media$#',
         'handler' => [MediaController::class, 'upload'],
@@ -99,6 +129,8 @@ return [
         'pattern' => '#^/api/v1/admin/users/(?P<id>\d+)$#',
         'handler' => [UserController::class, 'delete'],
     ],
+    ['method' => 'POST', 'pattern' => '#^/api/v1/admin/users/(?P<id>\d+)/reset-password$#', 'handler' => [UserController::class, 'resetPassword']],
+    ['method' => 'POST', 'pattern' => '#^/api/v1/admin/users/(?P<id>\d+)/reset-mfa$#', 'handler' => [UserController::class, 'resetMfa']],
     [
         'method' => 'GET',
         'pattern' => '#^/api/v1/admin/social/dashboard$#',

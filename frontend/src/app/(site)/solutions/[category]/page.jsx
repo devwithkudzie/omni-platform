@@ -37,7 +37,7 @@ export default async function SolutionCategoryRoute({ params }) {
   return (
     <SiteShell chrome={categoryPage ? 'static' : undefined}>
       <main>
-        {categoryPage ? <SolutionCategoryPage page={categoryPage} /> : <PublicPage page={page} />}
+        {categoryPage ? <SolutionCategoryPage page={categoryPage} slug={resolvedParams.category} /> : <PublicPage page={page} />}
       </main>
     </SiteShell>
   )

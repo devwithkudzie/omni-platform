@@ -1,7 +1,6 @@
 import '@/styles/home.css'
 import SiteShell from '@/components/layout/SiteShell'
-import HomeHero from '@/features/home/components/HomeHero'
-import HomeSections from '@/features/home/components/HomeSections'
+import HomePageContent from '@/features/home/components/HomePageContent'
 
 export const metadata = {
   title: 'Yamurai OmniContact | AI-Powered Customer Experience & BPO',
@@ -13,8 +12,7 @@ export default function HomePage() {
   return (
     <SiteShell>
       <main className="hx">
-        <HomeHero />
-        <HomeSections />
+        <HomePageContent />
       </main>
     </SiteShell>
   )

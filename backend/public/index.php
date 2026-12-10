@@ -2,6 +2,15 @@
 
 declare(strict_types=1);
 
+// Local PHP dev server only: uploaded pictures are plain files (Apache serves
+// them directly on cPanel).
+if (PHP_SAPI === 'cli-server') {
+    $requested = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+    if (str_starts_with($requested, '/uploads/') && !str_contains($requested, '..') && is_file(dirname(__DIR__) . $requested)) {
+        return false;
+    }
+}
+
 spl_autoload_register(static function (string $class): void {
     $prefix = 'OmniContact\\';
 
@@ -40,6 +49,28 @@ Cors::apply($config['allowed_origins']);
 $routes = require dirname(__DIR__) . '/routes/api.php';
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+
+// Unexpected errors: logged in full on the server, answered with a safe message.
+// Database problems say which setting to check (never any password).
+set_exception_handler(static function (\Throwable $error): void {
+    error_log('[omni-api] ' . get_class($error) . ': ' . $error->getMessage() . ' in ' . $error->getFile() . ':' . $error->getLine());
+
+    if ($error instanceof \PDOException) {
+        $code = (string) ($error->errorInfo[1] ?? $error->getCode());
+        $hints = [
+            '1045' => 'access denied: check DB_USER and DB_PASS, and that the user is added to the database',
+            '1044' => 'the database user is not allowed to use this database: add the user to it with All Privileges',
+            '1049' => 'unknown database: check DB_NAME',
+            '2002' => 'cannot reach the database server: check DB_HOST (usually localhost)',
+            '1146' => 'a table is missing: import the database setup SQL',
+            '1142' => 'the database user lacks a permission: give it All Privileges',
+        ];
+        Response::error('DATABASE_ERROR', 'Database problem (' . $code . '): ' . ($hints[$code] ?? 'see the server error log') . '.', 500);
+        return;
+    }
+
+    Response::error('SERVER_ERROR', 'Something went wrong on the server. Please try again.', 500);
+});
 
 foreach ($routes as $route) {
     if ($route['method'] !== $method) {

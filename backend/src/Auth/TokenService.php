@@ -4,16 +4,17 @@ namespace OmniContact\Auth;
 
 final class TokenService
 {
-    public static function issue(array $admin, string $secret, int $ttlSeconds = 43200): string
+    // $claims adds fields such as 'tv' (token version), 'mfa' or a login 'stage'.
+    public static function issue(array $admin, string $secret, int $ttlSeconds = 43200, array $claims = []): string
     {
         $now = time();
-        $payload = [
+        $payload = array_merge([
             'sub' => (int) $admin['id'],
             'email' => $admin['email'],
             'role' => $admin['role'] ?? 'author',
             'iat' => $now,
             'exp' => $now + $ttlSeconds,
-        ];
+        ], $claims);
 
         $header = ['alg' => 'HS256', 'typ' => 'JWT'];
         $segments = [

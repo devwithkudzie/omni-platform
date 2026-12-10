@@ -1,6 +1,5 @@
 import LandingPage from '@/features/landing/LandingPage'
-import { buildServiceLanding } from '@/features/landing/buildLanding'
-import { customLandings } from '@/features/landing/custom'
+import { solutionChildConfig } from '@/features/landing/pageConfigs'
 
 export default function SolutionChildPage({
   page,
@@ -10,10 +9,7 @@ export default function SolutionChildPage({
   relatedHeading,
   relatedLabel,
 }) {
-  const buildCustom = customLandings[page.slug]
-  const config = buildCustom
-    ? buildCustom(page)
-    : buildServiceLanding(page, { breadcrumbs, related, relatedEyebrow, relatedHeading, relatedLabel })
+  const config = solutionChildConfig(page, { breadcrumbs, related, relatedEyebrow, relatedHeading, relatedLabel })
 
-  return <LandingPage config={config} />
+  return <LandingPage config={config} copyId={page.href} />
 }

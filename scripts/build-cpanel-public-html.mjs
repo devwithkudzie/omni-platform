@@ -23,6 +23,30 @@ const dateStamp = new Date().toISOString().slice(0, 10)
 const zipName = process.env.DEPLOY_ZIP || `omnicontact-public_html-cpanel-${dateStamp}.zip`
 const zipPath = path.resolve(root, zipName)
 
+// Copy saved in the CMS "Site Copy" editor is baked into the static pages so
+// search engines see it; the site still loads newer edits when a page opens.
+// COPY_SOURCE_URL is the site whose CMS copy to use (e.g. https://omnicontact.biz).
+const copySourceUrl = (process.env.COPY_SOURCE_URL || '').trim().replace(/\/+$/, '')
+const publishedCopyPath = path.join(root, 'frontend', 'src', 'features', 'copy', 'publishedCopy.json')
+
+async function bakePublishedCopy() {
+  if (!copySourceUrl) {
+    console.warn('COPY_SOURCE_URL not set: pages are built with their original text (CMS copy edits still load in the browser).')
+    return null
+  }
+  const original = await readFile(publishedCopyPath, 'utf8')
+  try {
+    const response = await fetch(`${copySourceUrl}/api/v1/public/copy`, { headers: { Accept: 'application/json' } })
+    const payload = await response.json()
+    if (!response.ok || !payload?.data?.pages) throw new Error(`HTTP ${response.status}`)
+    await writeFile(publishedCopyPath, `${JSON.stringify({ pages: payload.data.pages }, null, 2)}\n`)
+    console.log(`Baked CMS copy from ${copySourceUrl} (${Object.keys(payload.data.pages).length} pages with edits).`)
+  } catch (error) {
+    console.warn(`Could not fetch CMS copy from ${copySourceUrl} (${error.message}); building with the original text.`)
+  }
+  return original
+}
+
 const excludedRoutes = [
   {
     from: path.join(root, 'frontend', 'src', 'app', '(admin)', 'admin', 'blogs', '[id]'),
@@ -31,7 +55,23 @@ const excludedRoutes = [
 ]
 
 const htaccess = `Options -MultiViews
+
+# Old CMS (cms/ on the server): its admin, admin API and one-off scripts are
+# closed. The new CMS at /admin replaced them, and they skip its temporary
+# password and two-factor checks; scripts such as reset-admin-password.php
+# must never be reachable. cms/uploads (blog pictures), the public cms/api
+# endpoints and the airtime service (incl. the Paynow callback) stay open.
+# mod_alias, so it applies even if cms/ has its own rewrite rules.
+RedirectMatch 404 ^/cms/(admin|api/admin|api/src|cron|migrations|scripts|vendor|PHPMailer|social|content)(/.*)?$
+RedirectMatch 404 ^/cms/[^/]+\\.(php|phtml|json|lock|ini|sql|md|txt|log)$
+
 RewriteEngine On
+
+# Pass the Authorization header (CMS sign-in) on to PHP: some cPanel PHP
+# setups drop it, which signs everyone out straight after logging in.
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+SetEnvIf Authorization "(.+)" HTTP_AUTHORIZATION=$1
 
 # Route API requests to the PHP backend router (backend/public/index.php,
 # merged into this same public_html — see docs/env.md).
@@ -205,14 +245,18 @@ async function packageExport() {
   run('zip', ['-qr', zipPath, 'public_html'], { cwd: stageRoot })
 }
 
+let publishedCopyOriginal = null
 try {
   console.log('Preparing cPanel static export...')
+  publishedCopyOriginal = await bakePublishedCopy()
   await moveExcludedRoutesOut()
   run('npm', ['run', 'build', '--workspace', 'frontend'], {
     env: { CPANEL_STATIC_EXPORT: '1' },
   })
 } finally {
   await restoreExcludedRoutes()
+  // Keep the committed file unchanged; the baked copy only lives in the build.
+  if (publishedCopyOriginal !== null) await writeFile(publishedCopyPath, publishedCopyOriginal)
 }
 
 await packageExport()

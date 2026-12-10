@@ -4,6 +4,9 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { navMenu } from '@/components/navigation/navigation.data'
+import CopyEditOverlay from '@/features/copy/CopyEditOverlay'
+import { useNavMenu } from '@/features/copy/menuCopy'
+import { useCopyEditState } from '@/features/copy/useSiteCopy'
 
 const CLOSE_DELAY = 180
 
@@ -21,7 +24,6 @@ const headerCtas = {
   '/data-annotation-labelling': { label: 'Request a POC' },
   '/marketing-as-a-service': { label: 'Get a Free Consultation' },
 }
-const defaultCta = { label: 'Get a Free Consultation' }
 
 function groupContainsPath(group, pathname) {
   if (!group || pathname === '/') return false
@@ -67,13 +69,18 @@ function MenuLink({ item, className = 'mega-link', onClick }) {
 
 export default function Header() {
   const pathname = usePathname()
+  // Menu text can be renamed in the CMS (Site Copy › Menu).
+  const menu = useNavMenu()
+  const editState = useCopyEditState()
+  // Inside the CMS editor preview the dropdowns stay closed.
+  const inEditor = Boolean(editState)
   const [openMenuLabel, setOpenMenuLabel] = useState(null)
   const [activeCategoryByMenu, setActiveCategoryByMenu] = useState({})
   const closeTimerRef = useRef(null)
 
   const openGroup = useMemo(
-    () => navMenu.find((group) => group.label === openMenuLabel),
-    [openMenuLabel],
+    () => menu.groups.find((group) => group.label === openMenuLabel),
+    [menu.groups, openMenuLabel],
   )
 
   const activeCategory = openGroup
@@ -88,6 +95,7 @@ export default function Header() {
   }
 
   function openMenu(label) {
+    if (inEditor) return
     clearCloseTimer()
     setOpenMenuLabel(label)
   }
@@ -106,7 +114,7 @@ export default function Header() {
     setActiveCategoryByMenu((current) => ({ ...current, [groupLabel]: index }))
   }
 
-  const cta = headerCtas[pathname] || defaultCta
+  const cta = headerCtas[pathname] || { label: menu.button }
 
   function startEnquiry() {
     const form = document.getElementById('enquire')
@@ -216,7 +224,8 @@ export default function Header() {
         <nav className="hh__nav" aria-label="Primary navigation">
           {navItems.map((item) => {
             if (item.menu) {
-              const group = navMenu.find((menuGroup) => menuGroup.label === item.menu)
+              // Found by position: the label itself may have been renamed in the CMS.
+              const group = menu.groups[navMenu.findIndex((menuGroup) => menuGroup.label === item.menu)]
               const current = groupContainsPath(group, pathname) ? ' is-current' : ''
               return renderTrigger(group, `hh__link hh__trigger${current}`, 'hh__caret')
             }
@@ -227,7 +236,7 @@ export default function Header() {
                 href={item.href}
                 onMouseEnter={scheduleCloseMenu}
               >
-                {item.label}
+                {item.label === 'Home' ? menu.home : item.label}
               </Link>
             )
           })}
@@ -247,6 +256,7 @@ export default function Header() {
       </div>
 
       {megaPanel}
+      {menu.fields && <CopyEditOverlay fields={menu.fields} mode={editState?.mode} selected={editState?.selected} />}
     </header>
   )
 }

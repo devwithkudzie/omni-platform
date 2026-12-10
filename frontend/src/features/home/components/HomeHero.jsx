@@ -1,53 +1,46 @@
 'use client'
 
 import Link from 'next/link'
+import { Fragment } from 'react'
 import AssessmentModalButton from '@/components/assessment/AssessmentModalButton'
 import { LandingIcon } from '@/features/landing/icons'
 
-const benefits = [
-  { icon: 'gear', title: 'AI-Enabled', text: 'customer operations' },
-  { icon: 'team', title: 'Human-to-Human', text: 'service philosophy' },
-  { icon: 'bars', title: 'Flexible, scalable', text: 'delivery' },
-  { icon: 'globe', title: 'Part of the Econet', text: 'innovation ecosystem' },
-]
-
-export default function HomeHero() {
+// Text comes from features/home/data/homeContent.js (editable in the CMS).
+export default function HomeHero({ content }) {
   return (
     <section className="hx-hero">
       <div className="hx-hero__visual" aria-hidden="true">
-        <img src="/home/visuals/hero-1.png" alt="" />
+        <img src={content.image} alt="" />
         <span className="hx-hero__arc" />
         <span className="hx-hero__stroke" />
       </div>
 
       <div className="site-container hx-hero__grid">
         <div className="hx-hero__copy">
-          <p className="hx-eyebrow hx-eyebrow--pipe">AI-Powered CX. Human-Centred Impact.</p>
+          <p className="hx-eyebrow hx-eyebrow--pipe">{content.eyebrow}</p>
           <h1>
-            <span className="hx-hero__line">Smarter Customer Experiences.</span>{' '}
-            <span className="hx-hero__line">Powered by AI.</span>{' '}
-            <span className="hx-hero__line hx-hero__accent">Driven by People.</span>
+            {content.titleLines.map((line, index) => (
+              <Fragment key={index}>
+                {index > 0 ? ' ' : null}
+                <span className={`hx-hero__line${index === content.titleLines.length - 1 ? ' hx-hero__accent' : ''}`}>{line}</span>
+              </Fragment>
+            ))}
           </h1>
-          <p className="hx-hero__lede">
-            Yamurai OmniContact helps organisations deliver better customer experiences and run smarter
-            operations through AI-powered customer engagement, intelligent business processes and scalable
-            support services. We combine advanced technology with the human touch to help businesses grow
-            without growing their overheads.
-          </p>
+          <p className="hx-hero__lede">{content.lede}</p>
           <div className="hx-hero__actions">
             <AssessmentModalButton className="hx-btn hx-btn--primary" step="meeting">
-              Talk to Our Experts <span aria-hidden="true">→</span>
+              {content.primaryButton} <span aria-hidden="true">→</span>
             </AssessmentModalButton>
             <Link className="hx-btn hx-btn--outline" href="#solutions">
-              Explore Our Solutions
+              {content.secondaryButton}
             </Link>
           </div>
         </div>
 
         <div className="hx-hero__bottom">
           <ul className="hx-hero__benefits" aria-label="Built for scale. Designed for people.">
-            {benefits.map((item) => (
-              <li key={item.title}>
+            {content.benefits.map((item, index) => (
+              <li key={index}>
                 <span className="hx-ring">
                   <LandingIcon name={item.icon} tone="plain" />
                 </span>
@@ -61,7 +54,7 @@ export default function HomeHero() {
 
           <aside className="hx-hero__card">
             <LandingIcon name="chart" tone="plain" />
-            <p>African expertise. Global ambition. Human-centred delivery.</p>
+            <p>{content.card}</p>
           </aside>
         </div>
       </div>

@@ -31,7 +31,7 @@ const fallbackInsights = [
   },
 ]
 
-export default function LatestInsights() {
+export default function LatestInsights({ content }) {
   const [blogs, setBlogs] = useState([])
 
   useEffect(() => {
@@ -65,14 +65,11 @@ export default function LatestInsights() {
     <section className="hx-section">
       <div className="site-container">
         <div className="hx-head hx-head--center hx-head--with-link">
-          <p className="hx-eyebrow">Insights &amp; perspectives</p>
-          <h2>Shaping the Conversation on the Future of CX</h2>
-          <p className="hx-head__copy">
-            Explore perspectives on AI-powered customer experience, intelligent business operations, the future of
-            work and the technologies transforming how organisations serve and grow.
-          </p>
+          <p className="hx-eyebrow">{content.eyebrow}</p>
+          <h2>{content.heading}</h2>
+          <p className="hx-head__copy">{content.intro}</p>
           <Link className="hx-link" href="/insights">
-            Explore Our Insights <span aria-hidden="true">→</span>
+            {content.link} <span aria-hidden="true">→</span>
           </Link>
         </div>
 
@@ -86,7 +83,7 @@ export default function LatestInsights() {
                 <span className="hx-insight__tag">{post.category}</span>
                 <h3>{post.title}</h3>
                 <span className="hx-link">
-                  Read more <span aria-hidden="true">→</span>
+                  {content.readMore} <span aria-hidden="true">→</span>
                 </span>
               </div>
             </Link>

@@ -1,14 +1,14 @@
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://127.0.0.1:8080'
+import { apiBase } from '@/lib/api/apiBase'
 
 function normalizeImage(url) {
   if (!url) return ''
   if (/^https?:\/\//i.test(url)) return url
-  if (url.startsWith('/')) return `${API_BASE_URL}${url}`
-  return `${API_BASE_URL}/${url}`
+  if (url.startsWith('/')) return `${apiBase()}${url}`
+  return `${apiBase()}/${url}`
 }
 
 export async function getInsights() {
-  const response = await fetch(`${API_BASE_URL}/api/v1/public/posts`, { cache: 'no-store' })
+  const response = await fetch(`${apiBase()}/api/v1/public/posts`, { cache: 'no-store' })
 
   if (!response.ok) {
     throw new Error('Unable to load insights right now.')
@@ -21,7 +21,7 @@ export async function getInsights() {
 }
 
 export async function getInsightBySlug(slug) {
-  const response = await fetch(`${API_BASE_URL}/api/v1/public/posts/${encodeURIComponent(slug)}`, {
+  const response = await fetch(`${apiBase()}/api/v1/public/posts/${encodeURIComponent(slug)}`, {
     cache: 'no-store',
   })
 

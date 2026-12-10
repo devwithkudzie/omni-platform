@@ -1,66 +1,12 @@
 'use client'
 
+import { homeContent } from '../data/homeContent'
+
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 const AUTOPLAY_MS = 6000
 
-export const testimonials = [
-  {
-    quote:
-      'OmniContact BPO Services has supplied Edgars Stores with a USSD platform. During this time, their technical and operational support has been consistent, professional, and timeous and above all, they met our expectations.',
-    title: 'Database Administrator (IT) | ICT Project Manager',
-    company: 'Edgars',
-  },
-  {
-    quote:
-      'We used OmniContact to provide Helpdesk and Contact Centre services and I am extremely pleased with the quality of service they were able to provide. OmniContact BPO Services has proven to be professional, consistent, and dedicated to providing us with solutions that meet and exceed our expectations.',
-    title: 'Head Customer Engagement',
-    company: 'Econet Wireless (PVT) LTD',
-  },
-  {
-    quote:
-      'Our organization utilized OmniContact for both Inbound and Outbound Contact Centre services, and I must say that we were thoroughly impressed with the level of service they delivered. OmniContact BPO Services has consistently demonstrated professionalism, reliability, and a strong commitment to providing us with solutions that not only meet but exceed our expectations. Their dedication to excellence has truly set them apart in the industry.',
-    title: 'Head Marketing and CX',
-    company: 'Gain Cash n Carry',
-  },
-  {
-    quote:
-      'OmniContact BPO Services has supplied Steward Bank with a Call Center system for over five years. During this time, their technical and operational support has been consistent, professional, timeous and above all, they met our expectations.',
-    title: 'Head: Customer Experience',
-    company: 'Steward Bank',
-  },
-  {
-    quote:
-      'We have worked on several campaigns with Omni since 2020 and they have never failed us, as they have always been able to deliver, making them a reliable partner to work with. The company brought along splendid work ethic & strategies that involved targeting the right clientele through the use of well-trained telesales agents for product pitching. It is through the use of their BPO services that we have been able to transform our business model and grow our sales and profits.',
-    title: 'President',
-    company: 'Abstract Marketing Group Inc',
-  },
-  {
-    quote:
-      'We are a UK based company and we roped in OmniContact to assist us with the outbound calls part of our business and within 3 months of working with them our contracted agents with OmniContact grew by over 300% and at the same time we enjoyed favourable business conversions. They have beyond doubt demonstrated their ability to quickly scale up whenever we needed them to.',
-    title: 'Director',
-    company: 'Mortgagesmiths',
-  },
-  {
-    quote:
-      'Throughout our collaborations, OmniContact demonstrated a high level of professionalism, efficiency, and commitment to quality. Their team consistently met agreed-upon timelines and maintained excellent communication throughout the project. The data collected through their outbound call services was accurate, well-organized, and delivered in a timely manner, enabling us to make informed business decisions.',
-    title: 'Research Executive',
-    company: 'Topline Research Solutions',
-  },
-  {
-    quote:
-      'In our experience with them, they are quite agile, the agents perform to their best ability with an excellent productivity standard. The centre Management is well coordinated which results in less hiccups in operations, making our business sustainable. We have worked with them on two campaigns and we are in the process of working on other campaigns with them.',
-    title: 'Director of Communications',
-    company: 'TGG',
-  },
-  {
-    quote:
-      'Our experience with OmniContact has been nothing short of remarkable. The exam venue is outstanding, well-maintained, air-conditioned, and equipped with high-speed Wi-Fi. This has significantly contributed to a conducive exam environment for our candidates. They have gone above and beyond, particularly in assisting with SHE officers during health issues faced by students.',
-    title: 'Education Manager',
-    company: 'Institute of Chartered Accountants of Zimbabwe (ICAZ)',
-    short: 'ICAZ',
-  },
-]
+export const testimonials = homeContent.testimonials.items
 
 function monogram(label) {
   const words = label.replace(/\(.*?\)/g, '').split(/\s+/).filter(Boolean)

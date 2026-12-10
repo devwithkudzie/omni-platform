@@ -47,7 +47,7 @@ export function maasLanding(page) {
       intro: 'Tell us what you want to achieve. We’ll explore where your marketing can work harder and how our team can help.',
       source: 'MaaS',
       button: 'Book My Free Consultation',
-      privacy: 'We’ll only use your details to respond to your enquiry. See our Privacy Policy.',
+      privacy: 'We respect your privacy. Your information will only be used to respond to your enquiry.',
       privacyHref: '/privacy-policy',
       intents: [{ value: 'consultation', label: 'Get a Free Marketing Consultation', button: 'Book My Free Consultation' }],
       // Submits to the "MaaS Lead Gen Form" in Zoho Forms using the HTML-embed

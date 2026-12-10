@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
-import { navMenu } from '@/components/navigation/navigation.data'
+import { useNavMenu } from '@/features/copy/menuCopy'
 
 function isExternalHref(href = '') {
   return /^https?:\/\//i.test(href)
@@ -11,6 +11,7 @@ function isExternalHref(href = '') {
 
 export default function MobileNav() {
   const pathname = usePathname()
+  const menu = useNavMenu()
   const [navOpen, setNavOpen] = useState(false)
   const [openGroups, setOpenGroups] = useState({})
 
@@ -91,8 +92,8 @@ export default function MobileNav() {
         </div>
 
         <nav className="mobile-drawer__nav" aria-label="Mobile navigation">
-          {renderLink({ label: 'Home', href: '/' }, 'mobile-link mobile-link--overview')}
-          {navMenu.map((group) => {
+          {renderLink({ label: menu.home, href: '/' }, 'mobile-link mobile-link--overview')}
+          {menu.groups.map((group) => {
             const key = `group:${group.label}`
             const open = !!openGroups[key]
             return (

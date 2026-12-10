@@ -39,6 +39,11 @@ const nextConfig = {
               source: '/api/:path*',
               destination: `${apiOrigin.replace(/\/$/, '')}/api/:path*`,
             },
+            // Pictures uploaded in the CMS live with the PHP backend.
+            {
+              source: '/uploads/:path*',
+              destination: `${apiOrigin.replace(/\/$/, '')}/uploads/:path*`,
+            },
           ]
         },
       }),

@@ -4260,3 +4260,18 @@ button.hx-link {
   background: #fff4e5;
   color: #8a4b00;
 }
+
+/* Picture focus chosen in the CMS (picture panel › "Show"): the part of a
+   cropped picture that stays in view. Stored on the picture's address as
+   #focus=…, so it works in pre-built pages, live edits and the editor. */
+img[src*="#focus=top"] {
+  object-position: center top !important;
+}
+
+img[src*="#focus=center"] {
+  object-position: center center !important;
+}
+
+img[src*="#focus=bottom"] {
+  object-position: center bottom !important;
+}

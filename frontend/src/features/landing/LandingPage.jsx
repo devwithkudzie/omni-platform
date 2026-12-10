@@ -7,6 +7,8 @@ import AramsPlatformTour, { AramsDashboardMockup } from '@/features/solutions/co
 import { zohoContactFields } from '@/features/solutions/data/zohoLeadFields'
 import { submitContact } from '@/lib/api/client'
 import { iconCycle, LandingIcon } from './icons'
+import { useCopyEditState, useSiteCopy } from '@/features/copy/useSiteCopy'
+import CopyEditOverlay from '@/features/copy/CopyEditOverlay'
 
 // One landing-page layout for every solution, category and industry page.
 // Each page passes a config (see buildLanding.js and the custom configs);
@@ -23,6 +25,10 @@ function Widget({ name }) {
   const Component = widgets[name]
   return Component ? <Component /> : null
 }
+
+// Shown under every enquiry form; pages can override it (form.privacy), and it
+// is editable in the CMS because each form config carries it.
+export const DEFAULT_PRIVACY_NOTE = 'We respect your privacy. Your information will only be used to respond to your enquiry.'
 
 const defaultLogos = [
   '/partners/partner (1).jpg',
@@ -234,7 +240,7 @@ function EnquiryForm({ form, intent, setIntent }) {
           <rect x="6" y="10.5" width="12" height="9" rx="2" fill="currentColor" />
           <path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
         </svg>
-        We respect your privacy. Your information will only be used to respond to your enquiry.
+        {form.privacy || DEFAULT_PRIVACY_NOTE}
       </p>
     </form>
   )
@@ -255,7 +261,10 @@ function gridColumns(count) {
   return Math.max(1, Math.min(count, 5))
 }
 
-export default function LandingPage({ config }) {
+export default function LandingPage({ config: builtConfig, copyId }) {
+  // Copy saved in the CMS "Site Copy" editor replaces the built-in text.
+  const { config, fields: editFields } = useSiteCopy(copyId, builtConfig)
+  const editState = useCopyEditState()
   const { hero, form, challenge, solution, included, features, spotlight, extra, process, results, logos, related, faq, final, assessment } = config
   const [intent, setIntent] = useState(form.intents?.[0]?.value)
   const [openFaq, setOpenFaq] = useState(0)
@@ -676,6 +685,7 @@ export default function LandingPage({ config }) {
           </div>
         </div>
       </section>
+      {editFields && <CopyEditOverlay fields={editFields} mode={editState?.mode} selected={editState?.selected} />}
     </div>
   )
 }

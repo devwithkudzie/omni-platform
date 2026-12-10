@@ -18,7 +18,10 @@ final class Request
 
     public static function bearerToken(): ?string
     {
-        $header = $_SERVER['HTTP_AUTHORIZATION'] ?? '';
+        // Some cPanel PHP setups drop the Authorization header; the site's
+        // .htaccess passes it on, and after its internal rewrite to the API it
+        // arrives as REDIRECT_HTTP_AUTHORIZATION.
+        $header = $_SERVER['HTTP_AUTHORIZATION'] ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? '';
 
         if (!$header && function_exists('apache_request_headers')) {
             $headers = apache_request_headers();

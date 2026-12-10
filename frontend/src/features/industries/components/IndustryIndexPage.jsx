@@ -1,11 +1,6 @@
-import SolutionCategoryPage from '@/features/solutions/components/SolutionCategoryPage'
+import LandingPage from '@/features/landing/LandingPage'
+import { industryIndexConfig } from '@/features/landing/pageConfigs'
 
 export default function IndustryIndexPage({ page }) {
-  return (
-    <SolutionCategoryPage
-      breadcrumbs={[{ label: 'Industries' }]}
-      cardLabel="Industry"
-      page={page}
-    />
-  )
+  return <LandingPage config={industryIndexConfig(page)} copyId="/industries" />
 }

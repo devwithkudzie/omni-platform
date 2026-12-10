@@ -30,3 +30,6 @@ backend/config/server.local.php
 docs/*.docx
 redesign/
 omni-platform.code-workspace
+
+# Pictures uploaded through the CMS (live on the server only)
+backend/uploads/

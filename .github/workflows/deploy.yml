@@ -53,6 +53,7 @@ jobs:
         run: node scripts/build-cpanel-public-html.mjs
         env:
           DEPLOY_STAGE_DIR: ${{ runner.temp }}/stage
+          COPY_SOURCE_URL: ${{ env.TARGET == 'production' && 'https://omnicontact.biz' || 'https://staging.omnicontact.biz' }}
           ZOHO_CLIENT_ID: ${{ secrets.ZOHO_CLIENT_ID }}
           ZOHO_CLIENT_SECRET: ${{ secrets.ZOHO_CLIENT_SECRET }}
           ZOHO_REFRESH_TOKEN: ${{ secrets.ZOHO_REFRESH_TOKEN }}

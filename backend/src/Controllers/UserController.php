@@ -2,65 +2,75 @@
 
 namespace OmniContact\Controllers;
 
+use OmniContact\Auth\AdminSecurity;
 use OmniContact\Auth\Auth;
 use OmniContact\Database\Connection;
 use OmniContact\Http\Request;
 use OmniContact\Http\Response;
 
+// Administration › Users (super admins only). New users get a temporary
+// password, shown once to the super admin, which must be changed at first
+// sign-in; two-factor sign-in is required for them by default.
 final class UserController
 {
+    private const ROLES = ['super_admin', 'manager', 'author'];
+    private const COLUMNS = 'id, email, name, role, responsibilities, created_by, created_at, must_change_password, mfa_required, mfa_enabled, password_changed_at, locked_until';
+
     public static function index(array $params, array $config): void
     {
-        self::authorizeManager($config);
+        self::authorize($config);
 
         $pdo = Connection::make($config);
-        $stmt = $pdo->query('SELECT id, email, name, role, responsibilities, created_by, created_at FROM admins ORDER BY created_at DESC');
+        $stmt = $pdo->query('SELECT ' . self::COLUMNS . ' FROM admins ORDER BY created_at DESC');
 
         Response::json(['users' => array_map([self::class, 'normalize'], $stmt->fetchAll())]);
     }
 
     public static function create(array $params, array $config): void
     {
-        $admin = self::authorizeManager($config);
+        $admin = self::authorize($config);
         $input = Request::json();
         $email = trim($input['email'] ?? '');
         $name = trim($input['name'] ?? '');
-        $password = $input['password'] ?? '';
-        $role = self::allowedRole($input['role'] ?? 'author', $admin['role']);
+        $role = self::role($input['role'] ?? 'manager');
+        $mfaRequired = array_key_exists('mfaRequired', $input) ? (bool) $input['mfaRequired'] : true;
 
         if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
             Response::error('VALIDATION_ERROR', 'A valid email is required.', 422);
             return;
         }
-
-        if (strlen($password) < 8) {
-            Response::error('VALIDATION_ERROR', 'Password must be at least 8 characters.', 422);
+        if ($name === '') {
+            Response::error('VALIDATION_ERROR', 'Enter the person\'s name.', 422);
             return;
         }
 
+        $temporary = AdminSecurity::temporaryPassword();
         $pdo = Connection::make($config);
-        $stmt = $pdo->prepare('INSERT INTO admins (email, name, role, password_hash, responsibilities, created_by, created_at) VALUES (?, ?, ?, ?, ?, ?, NOW())');
 
         try {
-            $stmt->execute([
+            $pdo->prepare(
+                'INSERT INTO admins (email, name, role, password_hash, responsibilities, created_by, created_at, must_change_password, mfa_required)
+                 VALUES (?, ?, ?, ?, ?, ?, NOW(), 1, ?)'
+            )->execute([
                 $email,
-                $name !== '' ? $name : null,
+                $name,
                 $role,
-                password_hash($password, PASSWORD_DEFAULT),
+                password_hash($temporary, PASSWORD_DEFAULT),
                 self::responsibilities($input['responsibilities'] ?? null),
                 $admin['id'],
+                $mfaRequired ? 1 : 0,
             ]);
         } catch (\PDOException $e) {
-            Response::error('DUPLICATE_EMAIL', 'A user with that email already exists.', 409);
+            self::saveFailed($e);
             return;
         }
 
-        Response::json(['id' => (int) $pdo->lastInsertId()], 201);
+        Response::json(['id' => (int) $pdo->lastInsertId(), 'temporaryPassword' => $temporary], 201);
     }
 
     public static function update(array $params, array $config): void
     {
-        $admin = self::authorizeManager($config);
+        $admin = self::authorize($config);
         $id = (int) $params['id'];
         $input = Request::json();
 
@@ -89,21 +99,17 @@ final class UserController
 
         if (array_key_exists('role', $input)) {
             $fields[] = 'role = ?';
-            $values[] = self::allowedRole($input['role'], $admin['role']);
+            $values[] = self::role($input['role']);
+        }
+
+        if (array_key_exists('mfaRequired', $input)) {
+            $fields[] = 'mfa_required = ?';
+            $values[] = $input['mfaRequired'] ? 1 : 0;
         }
 
         if (array_key_exists('responsibilities', $input)) {
             $fields[] = 'responsibilities = ?';
             $values[] = self::responsibilities($input['responsibilities']);
-        }
-
-        if (!empty($input['password'])) {
-            if (strlen($input['password']) < 8) {
-                Response::error('VALIDATION_ERROR', 'Password must be at least 8 characters.', 422);
-                return;
-            }
-            $fields[] = 'password_hash = ?';
-            $values[] = password_hash($input['password'], PASSWORD_DEFAULT);
         }
 
         if (!$fields) {
@@ -115,10 +121,53 @@ final class UserController
         $pdo = Connection::make($config);
 
         try {
-            $stmt = $pdo->prepare('UPDATE admins SET ' . implode(', ', $fields) . ' WHERE id = ?');
-            $stmt->execute($values);
+            $pdo->prepare('UPDATE admins SET ' . implode(', ', $fields) . ' WHERE id = ?')->execute($values);
         } catch (\PDOException $e) {
-            Response::error('DUPLICATE_EMAIL', 'A user with that email already exists.', 409);
+            self::saveFailed($e);
+            return;
+        }
+
+        Response::json(['success' => true]);
+    }
+
+    // New temporary password; signs the user out everywhere and makes them
+    // choose a new password at next sign-in.
+    public static function resetPassword(array $params, array $config): void
+    {
+        $admin = self::authorize($config);
+        $id = (int) $params['id'];
+        if ($id === (int) $admin['id']) {
+            Response::error('VALIDATION_ERROR', 'Change your own password in Settings.', 422);
+            return;
+        }
+
+        $temporary = AdminSecurity::temporaryPassword();
+        $pdo = Connection::make($config);
+        $stmt = $pdo->prepare(
+            'UPDATE admins SET password_hash = ?, must_change_password = 1, failed_attempts = 0, locked_until = NULL, token_version = token_version + 1 WHERE id = ?'
+        );
+        $stmt->execute([password_hash($temporary, PASSWORD_DEFAULT), $id]);
+
+        if ($stmt->rowCount() === 0) {
+            Response::error('NOT_FOUND', 'User not found.', 404);
+            return;
+        }
+
+        Response::json(['temporaryPassword' => $temporary]);
+    }
+
+    // For a lost phone: two-factor is set up again at next sign-in (if required).
+    public static function resetMfa(array $params, array $config): void
+    {
+        self::authorize($config);
+        $pdo = Connection::make($config);
+        $stmt = $pdo->prepare(
+            'UPDATE admins SET mfa_enabled = 0, mfa_secret = NULL, mfa_pending_secret = NULL, mfa_last_step = NULL, token_version = token_version + 1 WHERE id = ?'
+        );
+        $stmt->execute([(int) $params['id']]);
+
+        if ($stmt->rowCount() === 0) {
+            Response::error('NOT_FOUND', 'User not found.', 404);
             return;
         }
 
@@ -127,7 +176,7 @@ final class UserController
 
     public static function delete(array $params, array $config): void
     {
-        $admin = self::authorizeManager($config);
+        $admin = self::authorize($config);
         $id = (int) $params['id'];
 
         if ($id === (int) $admin['id']) {
@@ -135,46 +184,44 @@ final class UserController
             return;
         }
 
-        if ($admin['role'] !== 'super_admin') {
-            Response::error('FORBIDDEN', 'Only super admins can delete users.', 403);
-            return;
-        }
-
         $pdo = Connection::make($config);
-        $stmt = $pdo->prepare('DELETE FROM admins WHERE id = ?');
-        $stmt->execute([$id]);
+        $pdo->prepare('DELETE FROM admins WHERE id = ?')->execute([$id]);
 
         Response::json(['success' => true]);
     }
 
-    private static function authorizeManager(array $config): array
+    // Only a real duplicate (MySQL 1062) is reported as "already exists"; any
+    // other database error is logged and reported as such.
+    private static function saveFailed(\PDOException $e): void
+    {
+        if ((int) ($e->errorInfo[1] ?? 0) === 1062) {
+            Response::error('DUPLICATE_EMAIL', 'A user with that email already exists.', 409);
+            return;
+        }
+        error_log('[omni-api] user save failed: ' . $e->getMessage());
+        Response::error('SAVE_FAILED', 'The user could not be saved (database error ' . ($e->errorInfo[1] ?? $e->getCode()) . ').', 500);
+    }
+
+    private static function authorize(array $config): array
     {
         $admin = Auth::admin($config);
 
-        if (!in_array($admin['role'], ['super_admin', 'manager'], true)) {
-            Response::error('FORBIDDEN', 'Only managers and super admins can manage users.', 403);
+        if ($admin['role'] !== 'super_admin') {
+            Response::error('FORBIDDEN', 'Only super admins can manage users.', 403);
             exit;
         }
 
         return $admin;
     }
 
-    private static function allowedRole(string $role, string $currentRole): string
+    private static function role(string $role): string
     {
-        $allowed = $currentRole === 'super_admin'
-            ? ['super_admin', 'manager', 'author']
-            : ['author'];
-
-        return in_array($role, $allowed, true) ? $role : 'author';
+        return in_array($role, self::ROLES, true) ? $role : 'author';
     }
 
     private static function responsibilities(mixed $value): ?string
     {
-        if ($value === null || $value === '') {
-            return null;
-        }
-
-        if (!is_array($value)) {
+        if ($value === null || $value === '' || !is_array($value)) {
             return null;
         }
 
@@ -183,11 +230,21 @@ final class UserController
 
     private static function normalize(array $user): array
     {
-        $user['id'] = (int) $user['id'];
-        $user['created_by'] = $user['created_by'] !== null ? (int) $user['created_by'] : null;
         $decoded = json_decode($user['responsibilities'] ?? '[]', true);
-        $user['responsibilities'] = is_array($decoded) ? $decoded : [];
 
-        return $user;
+        return [
+            'id' => (int) $user['id'],
+            'email' => $user['email'],
+            'name' => $user['name'],
+            'role' => $user['role'],
+            'responsibilities' => is_array($decoded) ? $decoded : [],
+            'created_by' => $user['created_by'] !== null ? (int) $user['created_by'] : null,
+            'created_at' => $user['created_at'],
+            'mustChangePassword' => (int) $user['must_change_password'] === 1,
+            'mfaRequired' => (int) $user['mfa_required'] === 1,
+            'mfaEnabled' => (int) $user['mfa_enabled'] === 1,
+            'passwordChangedAt' => $user['password_changed_at'],
+            'locked' => !empty($user['locked_until']) && strtotime($user['locked_until']) > time(),
+        ];
     }
 }

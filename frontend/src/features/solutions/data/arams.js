@@ -38,6 +38,7 @@ export function aramsLanding(page) {
       intro: 'Tell us a bit about your school and our team will show you how ARAMS can help.',
       source: 'ARAMS',
       button: 'Request a Demo',
+      privacy: 'We respect your privacy. Your information will only be used to respond to your enquiry.',
       success: 'Thank you. Our ARAMS team will be in touch to arrange your demo.',
       showIntentSelect: false,
       intents: [

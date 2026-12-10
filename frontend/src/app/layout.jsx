@@ -24,8 +24,17 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth">
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
+        {/* Copy edited in the CMS: fetch it straight away and keep the page hidden
+            until it has been applied (at most 1.5 s), so visitors never see the
+            old text flash first. The CMS itself (/admin) is left alone. */}
+        <style>{'html.copy-pending body{visibility:hidden}'}</style>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var d=document.documentElement;if(location.pathname.indexOf('/admin')===0)return;d.classList.add('copy-pending');window.__copyReveal=function(){d.classList.remove('copy-pending')};setTimeout(window.__copyReveal,1500);try{window.__copyRequest=fetch('/api/v1/public/copy',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}catch(e){window.__copyReveal()}})();`,
+          }}
+        />
         {/* Google tag (gtag.js) */}
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-79ZY9E2BQN"></script>
         <script

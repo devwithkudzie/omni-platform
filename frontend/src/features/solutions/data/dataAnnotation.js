@@ -66,6 +66,7 @@ export function dataAnnotationLanding(page) {
       intro: 'Tell us about your project and our team will be in touch with a tailored solution.',
       source: 'Data Annotation',
       button: 'Get a Tailored Quote',
+      privacy: 'We respect your privacy. Your information will only be used to respond to your enquiry.',
       success: 'Thank you. Our AI data team has your request and will be in touch.',
       showIntentSelect: false,
       intents: [

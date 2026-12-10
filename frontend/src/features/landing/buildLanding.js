@@ -18,6 +18,7 @@ function consultationForm({ source, serviceOptions, defaultService }) {
     intro: 'Tell us what you need. Our team will be in touch with a tailored recommendation.',
     source,
     button: 'Get My Free Consultation',
+    privacy: 'We respect your privacy. Your information will only be used to respond to your enquiry.',
     intents: [{ value: 'consultation', label: 'Get a Free Consultation', button: 'Get My Free Consultation' }],
     fields: [
       { name: 'name', label: 'Full Name', required: true, placeholder: 'Your full name' },
