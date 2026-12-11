@@ -167,7 +167,15 @@ export const publicPages = {
     eyebrow: 'Contact',
     intro: 'Send us a message and our team will route your enquiry to the right specialist.',
     form: 'contact',
+    image: '/home/contact-center.jpg',
     bullets: ['info@omnicontact.biz', 'Zimbabwe office', 'Customer operations specialists'],
+    consent:
+      'By submitting this form, you consent to OmniContact processing your personal data solely to respond to your inquiry. You may withdraw consent at any time.',
+    cta: {
+      eyebrow: 'Next step',
+      title: 'Let’s map the right OmniContact solution for your team.',
+      button: 'Book discovery',
+    },
   },
   discovery: {
     title: 'Book a Free AI and CX Assessment',
@@ -344,3 +352,8 @@ export function getPublicPage(slugSegments = []) {
 export function getAllPublicSlugs() {
   return Object.keys(publicPages)
 }
+
+// The contact page's editable copy (CMS: Website › Contact Us). The form type is
+// a setting, not copy, so it is left out.
+export const CONTACT_COPY_ID = '/contact'
+export const contactCopy = (({ form, ...copy }) => copy)(publicPages.contact)

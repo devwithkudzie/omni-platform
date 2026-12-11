@@ -4275,3 +4275,32 @@ img[src*="#focus=center"] {
 img[src*="#focus=bottom"] {
   object-position: center bottom !important;
 }
+
+/* Outcome boxes ("In practice" on About pages) on the site's light background:
+   white cards with dark text, replacing the dark navy boxes. */
+.outcome-feature,
+.outcome-card {
+  background: #fff;
+  border: 1px solid rgba(10, 10, 11, 0.08);
+  box-shadow: 0 10px 30px rgba(20, 32, 107, 0.06);
+}
+
+.outcome-card__bar {
+  background: var(--brand-red, #e82830);
+}
+
+.outcome-card__label,
+.outcome-feature__stat span {
+  color: #526179;
+}
+
+.outcome-feature__copy h3,
+.outcome-card h3,
+.outcome-feature__stat p {
+  color: var(--brand-primary, #2c3280);
+}
+
+.outcome-feature__body,
+.outcome-card p {
+  color: #3d4a63;
+}

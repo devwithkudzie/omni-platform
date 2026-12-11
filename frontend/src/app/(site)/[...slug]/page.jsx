@@ -1,6 +1,7 @@
 import { notFound, redirect } from 'next/navigation'
 import SiteShell from '@/components/layout/SiteShell'
 import { getIndustryPage } from '@/features/industries/data/industries'
+import ContactPage from '@/features/public-pages/components/ContactPage'
 import PublicPage from '@/features/public-pages/components/PublicPage'
 import { getAllPublicSlugs, getPublicPage } from '@/features/public-pages/data/pages'
 import SolutionChildPage from '@/features/solutions/components/SolutionChildPage'
@@ -160,7 +161,7 @@ export default async function Page({ params }) {
   return (
     <SiteShell>
       <main>
-        <PublicPage page={page} />
+        {slug === 'contact' ? <ContactPage /> : <PublicPage page={page} />}
       </main>
     </SiteShell>
   )

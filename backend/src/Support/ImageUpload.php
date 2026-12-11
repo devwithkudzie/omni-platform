@@ -17,11 +17,24 @@ final class ImageUpload
 
     // Returns ['path' => absolute file, 'name' => file name, 'width', 'height']
     // or ['error' => message].
+    // The server's own upload limit (php.ini), e.g. "2 MB"; may be below MAX_BYTES.
+    public static function serverLimit(): string
+    {
+        $limit = (string) ini_get('upload_max_filesize');
+        return preg_match('/^(\d+)\s*M$/i', $limit, $m) ? $m[1] . ' MB' : ($limit !== '' ? $limit : '5 MB');
+    }
+
     public static function save(array $file, string $dir): array
     {
+        // PHP drops the whole upload, with no error code, when it exceeds post_max_size.
+        if ($file === [] && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 0) {
+            return ['error' => 'That image is larger than this server accepts (' . self::serverLimit() . '). Save it smaller and try again.'];
+        }
         if (($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
             $tooBig = in_array($file['error'] ?? 0, [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true);
-            return ['error' => $tooBig ? 'That image is too large. Use one under 5 MB.' : 'No image was uploaded.'];
+            return ['error' => $tooBig
+                ? 'That image is larger than this server accepts (' . self::serverLimit() . '). Save it smaller and try again.'
+                : 'No image was uploaded.'];
         }
         if (($file['size'] ?? 0) > self::MAX_BYTES) {
             return ['error' => 'That image is too large. Use one under 5 MB.'];

@@ -3,7 +3,20 @@ import { solutionServicePath } from '@/features/solutions/data/solutions'
 
 export const navMenu = [
   {
-    label: 'Solutions',
+    label: 'Who We Are',
+    tagline: 'Who we are and how we work',
+    overviewHref: '/about',
+    overviewLabel: 'Overview',
+    items: [
+      { label: 'Who We Are', desc: 'Our story, positioning, leadership, and footprint.', href: '/about/who-we-are' },
+      { label: 'Why Choose Yamurai', desc: 'Human-to-Human delivery powered by AI and African expertise.', href: '/about/who-we-are' },
+      { label: 'Our Impact', desc: 'Community impact, including Project Ignite for women and girls in digital.', href: '/about/community-impact' },
+      { label: 'Careers & Culture', desc: 'Open roles across delivery and enabling teams.', href: '/about/careers' },
+      { label: 'Virtual Site Tour', desc: 'Walk our operations floor in 360° before you visit.', href: '/site-tour' },
+    ],
+  },
+  {
+    label: 'Our Solutions',
     tagline: 'AI-powered CX, marketing, platforms, and delivery services',
     overviewHref: '/solutions/customer-experience-solutions',
     overviewLabel: 'Solutions Overview',
@@ -57,19 +70,11 @@ export const navMenu = [
       { label: 'Media, Sports & Entertainment', desc: 'Audience engagement and campaign support.', href: '/industries', icon: industryIcons.technology },
     ],
   },
-  {
-    label: 'About Us',
-    tagline: 'Who we are and how we work',
-    overviewHref: '/about',
-    items: [
-      { label: 'Who We Are', desc: 'Our story, positioning, leadership, and footprint.', href: '/about/who-we-are' },
-      { label: 'Why Choose Yamurai', desc: 'Human-to-Human delivery powered by AI and African expertise.', href: '/about/who-we-are' },
-      { label: 'Our Impact', desc: 'Community impact, including Project Ignite for women and girls in digital.', href: '/about/community-impact' },
-      { label: 'Careers & Culture', desc: 'Open roles across delivery and enabling teams.', href: '/about/careers' },
-      { label: 'Virtual Site Tour', desc: 'Walk our operations floor in 360° before you visit.', href: '/site-tour' },
-    ],
-  },
-  {
+]
+
+// Hidden from the menu until articles and case studies are published; add
+// insightsMenu back into navMenu (and Header's navItems) to show it again.
+export const insightsMenu = {
     label: 'Insights',
     tagline: 'Thinking, updates, and practical resources',
     overviewHref: '/insights',
@@ -79,5 +84,4 @@ export const navMenu = [
       { label: 'Webinars & Events', desc: 'Partnership insights and customer operations conversations.', href: '/webinar-replay' },
       { label: 'Resources & Guides', desc: 'Assessments and guides, including Digital Marketing Health Check.', href: '/assessment' },
     ],
-  },
-]
+  }

@@ -18,7 +18,16 @@ function getLandingImage(page) {
   return '/home/contact-center.jpg'
 }
 
-function ContactForm({ type = 'contact' }) {
+const DEFAULT_CONSENT =
+  'By submitting this form, you consent to OmniContact processing your personal data solely to respond to your inquiry. You may withdraw consent at any time.'
+
+const DEFAULT_CTA = {
+  eyebrow: 'Next step',
+  title: 'Let’s map the right OmniContact solution for your team.',
+  button: 'Book discovery',
+}
+
+function ContactForm({ type = 'contact', consent = DEFAULT_CONSENT }) {
   const [form, setForm] = useState({ name: '', email: '', company: '', message: '' })
   const [status, setStatus] = useState({ submitting: false, error: '', success: '' })
 
@@ -70,9 +79,7 @@ function ContactForm({ type = 'contact' }) {
         <span>Message:</span>
         <textarea name="message" rows="4" placeholder="Enter message" value={form.message} onChange={handleChange} required disabled={status.submitting} />
       </label>
-      <p className="public-form__wide consent">
-        By submitting this form, you consent to OmniContact processing your personal data solely to respond to your inquiry. You may withdraw consent at any time.
-      </p>
+      <p className="public-form__wide consent">{consent}</p>
       {status.error ? <div className="public-form__wide form-status form-status--error">{status.error}</div> : null}
       {status.success ? <div className="public-form__wide form-status form-status--success">{status.success}</div> : null}
       <button className="btn-prim" type="submit" disabled={status.submitting}>
@@ -117,6 +124,7 @@ function PolicySections({ page }) {
 export default function PublicPage({ page }) {
   const image = page.image || getLandingImage(page)
   const hasPolicySections = Boolean(page.policySections?.length)
+  const cta = { ...DEFAULT_CTA, ...page.cta }
 
   function openBookingSession() {
     window.dispatchEvent(new CustomEvent('omni:open-discovery'))
@@ -160,7 +168,7 @@ export default function PublicPage({ page }) {
       {page.form ? (
         <section className="page-section">
           <div className="site-container">
-            <ContactForm type={page.form} />
+            <ContactForm type={page.form} consent={page.consent || DEFAULT_CONSENT} />
           </div>
         </section>
       ) : null}
@@ -187,10 +195,10 @@ export default function PublicPage({ page }) {
         <section className="page-cta">
           <div className="site-container page-cta__inner">
             <div>
-              <p className="section-kicker">Next step</p>
-              <h2>Let’s map the right OmniContact solution for your team.</h2>
+              <p className="section-kicker">{cta.eyebrow}</p>
+              <h2>{cta.title}</h2>
             </div>
-            <button className="btn-omni" type="button" onClick={openBookingSession}>Book discovery</button>
+            <button className="btn-omni" type="button" onClick={openBookingSession}>{cta.button}</button>
           </div>
         </section>
       ) : null}

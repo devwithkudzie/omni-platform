@@ -7,6 +7,9 @@ import { LandingIcon } from '@/features/landing/icons'
 import LatestInsights from './LatestInsights'
 
 const AUTOPLAY_MS = 7000
+// The "Shaping the Conversation" insights section is hidden until articles are
+// published; set to true to show it again.
+const SHOW_INSIGHTS = false
 
 function Check() {
   return (
@@ -289,7 +292,7 @@ export default function HomeSections({ content }) {
       <ImpactSection content={content.impact} />
       <TestimonialsSection content={content.testimonials} />
       <AssessmentSection content={content.healthCheck} />
-      <LatestInsights content={content.insights} />
+      {SHOW_INSIGHTS && <LatestInsights content={content.insights} />}
       <FinalCta content={content.final} />
     </>
   )

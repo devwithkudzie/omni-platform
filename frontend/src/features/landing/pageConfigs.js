@@ -5,6 +5,7 @@ import { solutionCategoryPages, solutionChildList } from '@/features/solutions/d
 import { navMenu } from '@/components/navigation/navigation.data'
 import { MENU_COPY_ID, MENU_PREVIEW_PAGE, menuCopyData } from '@/features/copy/menuCopyData'
 import { HOME_COPY_ID, homeContent } from '@/features/home/data/homeContent'
+import { CONTACT_COPY_ID, contactCopy } from '@/features/public-pages/data/pages'
 
 // The LandingPage config for every page built on the shared landing layout.
 // The website and the CMS "Site Copy" editor both use these, so the fields an
@@ -122,7 +123,8 @@ export function copyPageTree() {
 
   // The site-wide navbar text (Menu) is hidden from the CMS for now; set
   // SHOW_MENU_IN_CMS to true to list it after the pages again.
-  const pages = [{ label: 'Home', copyId: HOME_COPY_ID }, ...tree]
+  // Same order as the website's top menu: Home, sections, then Contact Us.
+  const pages = [{ label: 'Home', copyId: HOME_COPY_ID }, ...tree, { label: 'Contact Us', copyId: CONTACT_COPY_ID }]
   return SHOW_MENU_IN_CMS ? [...pages, { label: 'Menu', copyId: MENU_COPY_ID }] : pages
 }
 
@@ -134,6 +136,14 @@ export const homeCopyPage = {
   label: 'Home',
   group: 'Home',
   build: () => homeContent,
+}
+
+// The contact page as an editable page for the CMS.
+export const contactCopyPage = {
+  id: CONTACT_COPY_ID,
+  label: 'Contact Us',
+  group: 'Contact Us',
+  build: () => contactCopy,
 }
 
 // The navbar text as an editable page for the CMS; previewed over a normal page.

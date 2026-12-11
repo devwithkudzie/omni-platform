@@ -32,6 +32,7 @@ const SECTION_LABELS = {
   insights: 'Insights',
   faq: 'FAQs',
   final: 'Final call to action',
+  cta: 'Next step banner',
 }
 
 const PART_LABELS = {
@@ -78,6 +79,8 @@ const PART_LABELS = {
   items: 'Item',
   cards: 'Card',
   note: 'Note',
+  consent: 'Consent note',
+  bullets: 'Bullet point',
   steps: 'Step',
   promises: 'Promise',
   fields: 'Form field',

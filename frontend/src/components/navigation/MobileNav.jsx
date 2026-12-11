@@ -134,6 +134,7 @@ export default function MobileNav() {
               </section>
             )
           })}
+          {renderLink({ label: 'Contact Us', href: '/contact' }, 'mobile-link mobile-link--overview')}
 
           <button className="mobile-drawer__cta" type="button" onClick={openAssessment}>
             Request an Operations Assessment

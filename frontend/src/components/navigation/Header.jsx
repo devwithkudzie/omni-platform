@@ -12,10 +12,10 @@ const CLOSE_DELAY = 180
 
 const navItems = [
   { label: 'Home', href: '/', current: (pathname) => pathname === '/' },
-  { menu: 'Solutions' },
+  { menu: 'Who We Are' },
+  { menu: 'Our Solutions' },
   { menu: 'Industries' },
-  { menu: 'About Us' },
-  { menu: 'Insights' },
+  { label: 'Contact Us', href: '/contact', current: (pathname) => pathname.startsWith('/contact') },
 ]
 
 // Header button per page; landing pages scroll to their own enquiry form.

@@ -5,9 +5,10 @@ import { useRouter } from 'next/navigation'
 import CmsShell from './CmsShell'
 import CmsPendingAuth from './CmsPendingAuth'
 import { fetchCurrentAdmin, fetchSiteCopy, saveSiteCopy, uploadCopyImage } from '../services/cmsApi'
+import { shrinkImage } from '../services/shrinkImage'
 import { FOCUS_OPTIONS, editableFields, focusOf, withFocus } from '@/features/copy/copyFields'
 import { EDIT_MESSAGE } from '@/features/copy/useSiteCopy'
-import { SHOW_MENU_IN_CMS, copyPageTrail, copyPageTree, homeCopyPage, landingCopyPages, menuCopyPage } from '@/features/landing/pageConfigs'
+import { SHOW_MENU_IN_CMS, contactCopyPage, copyPageTrail, copyPageTree, homeCopyPage, landingCopyPages, menuCopyPage } from '@/features/landing/pageConfigs'
 
 // Only the pages in the CMS menu (the website's menu) can be edited.
 const menuIds = new Set()
@@ -18,7 +19,7 @@ collectIds(copyPageTree())
 const DESKTOP_WIDTH = 1280
 const PHONE_WIDTH = 390
 
-const pages = [homeCopyPage, ...(SHOW_MENU_IN_CMS ? [menuCopyPage] : []), ...landingCopyPages().filter((page) => menuIds.has(page.id))]
+const pages = [homeCopyPage, ...(SHOW_MENU_IN_CMS ? [menuCopyPage] : []), ...landingCopyPages().filter((page) => menuIds.has(page.id)), contactCopyPage]
 // Open on the first page of the menu (Solutions Overview) when none is chosen.
 // Open on the first page in the menu (Home) when none is chosen.
 const firstPage = pages[0]?.id
@@ -63,14 +64,16 @@ function ImageEditor({ field, edit, state, draft, canEdit, onChange, frame }) {
     const file = event.target.files?.[0]
     event.target.value = ''
     if (!file) return
-    if (file.size > 5 * 1024 * 1024) {
-      setError(`That picture is ${(file.size / 1048576).toFixed(1)} MB. Use one under 5 MB (save it smaller or as JPG).`)
-      return
-    }
     setBusy(true)
     setError('')
     try {
-      const result = await uploadCopyImage(file)
+      // Large photos are made smaller first, so they fit the server's upload limit.
+      const upload = await shrinkImage(file)
+      if (upload.size > 5 * 1024 * 1024) {
+        setError(`That picture is ${(upload.size / 1048576).toFixed(1)} MB. Use one under 5 MB (save it smaller or as JPG).`)
+        return
+      }
+      const result = await uploadCopyImage(upload)
       onChange(field, result.url)
     } catch (err) {
       setError(err.message || 'The picture could not be uploaded.')
@@ -174,7 +177,7 @@ function ImageEditor({ field, edit, state, draft, canEdit, onChange, frame }) {
             {crops ? '. Pictures are cropped to fill this space.' : '.'}{' '}
           </>
         ) : null}
-        JPG, PNG, WebP or GIF, under 5 MB.
+        JPG, PNG, WebP or GIF. Large photos are made smaller automatically.
       </p>
       {size && (
         <p className="m-0 mt-1 text-xs text-slate-500">

@@ -7,10 +7,13 @@ import SolutionSectionNav from '@/features/solutions/components/SolutionSectionN
 import { SolutionClosingCta, SolutionRelated } from '@/features/solutions/components/SolutionSections'
 import { aboutPages, aboutSlugs } from '@/features/about/data/about'
 
-function aboutLinks(showTour) {
+// Pages that leave out the "In practice" outcome boxes.
+const WITHOUT_PRACTICE = new Set(['who-we-are'])
+
+function aboutLinks(showTour, showPractice) {
   const links = [
     { href: '#overview', label: 'Overview' },
-    { href: '#detail', label: 'In practice' },
+    ...(showPractice ? [{ href: '#detail', label: 'In practice' }] : []),
   ]
 
   if (showTour) {
@@ -46,7 +49,7 @@ export default function AboutPage({ page, slug = 'about' }) {
         assessmentContext={page.assessmentContext}
         assessmentGoal={page.assessmentGoal}
         ctaLabel={page.navCta}
-        links={aboutLinks(slug === 'who-we-are')}
+        links={aboutLinks(slug === 'who-we-are', !WITHOUT_PRACTICE.has(slug))}
         title={page.title}
       />
 
@@ -70,12 +73,14 @@ export default function AboutPage({ page, slug = 'about' }) {
 
       <section className="solution-anchor sx-band" id="detail">
         <div className="site-container">
-          <SolutionOutcomes
-            eyebrow="In practice"
-            heading={page.detailHeading || page.sections?.[0]?.[0] || 'How we work'}
-            image={page.image}
-            items={page.sections}
-          />
+          {WITHOUT_PRACTICE.has(slug) ? null : (
+            <SolutionOutcomes
+              eyebrow="In practice"
+              heading={page.detailHeading || page.sections?.[0]?.[0] || 'How we work'}
+              image={page.image}
+              items={page.sections}
+            />
+          )}
         </div>
         <SolutionRelated
           cardLabel="About"

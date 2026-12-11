@@ -68,7 +68,7 @@ function toNavItem(node) {
   return { label: node.label, copyId: node.copyId, href: `/admin/copy?page=${encodeURIComponent(node.copyId)}` }
 }
 
-const siteIcons = { Home: icons.home, Solutions: icons.solutions, Industries: icons.industries, Menu: icons.menu }
+const siteIcons = { Home: icons.home, 'Our Solutions': icons.solutions, Industries: icons.industries, Menu: icons.menu }
 
 function navFor(admin) {
   const isSuperAdmin = admin?.role === 'super_admin'
