@@ -3293,7 +3293,9 @@ button.hx-link {
 .ms-results--photo .ms-results__card {
   align-self: end;
   justify-self: start;
-  max-width: 17rem;
+  /* Wide enough for the button, so the text never runs past the card's edge. */
+  width: min(100%, 22rem);
+  min-width: 0;
   background: #fff;
   border-color: transparent;
   box-shadow: var(--hx-shadow);
@@ -3301,6 +3303,15 @@ button.hx-link {
 
 .ms-results--photo .ms-results__card p {
   color: var(--hx-navy);
+}
+
+.ms-results--photo .ms-results__card .hx-btn {
+  justify-self: start;
+  max-width: 100%;
+  border-color: var(--hx-navy);
+  background: var(--hx-navy);
+  color: #fff;
+  white-space: normal;
 }
 
 .ms-results--photo .ms-results__card .ms-icon--light {
