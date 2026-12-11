@@ -1,9 +1,10 @@
+// Served from /industry-icons/ (not /icons/: cPanel's Apache reserves /icons/ for its own images).
 export const industryIcons = {
-  'financial-services': '/icons/financial-services.png',
-  insurance: '/icons/insurance.png',
-  health: '/icons/health.png',
-  technology: '/icons/technology.png',
-  'retail-ecommerce': '/icons/retail-ecommerce.png',
-  'travel-hospitality': '/icons/travel-hospitality.png',
-  education: '/icons/education.png',
+  'financial-services': '/industry-icons/financial-services.png',
+  insurance: '/industry-icons/insurance.png',
+  health: '/industry-icons/health.png',
+  technology: '/industry-icons/technology.png',
+  'retail-ecommerce': '/industry-icons/retail-ecommerce.png',
+  'travel-hospitality': '/industry-icons/travel-hospitality.png',
+  education: '/industry-icons/education.png',
 }
