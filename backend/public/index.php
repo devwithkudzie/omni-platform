@@ -50,6 +50,15 @@ $routes = require dirname(__DIR__) . '/routes/api.php';
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
 
+// Never run the CMS on a public server with the development sign-in secret:
+// anyone could forge a session with it. Sign-in and admin requests stop here
+// until the server defines its own JWT_SECRET (config/server.local.php).
+$localHost = in_array(strtolower(explode(':', $_SERVER['HTTP_HOST'] ?? '')[0]), ['localhost', '127.0.0.1'], true);
+if (!$localHost && strlen($config['jwt_secret']) < 32 && preg_match('#^/api/v1/(auth|admin|account)(/|$)#', $path)) {
+    Response::error('CMS_NOT_CONFIGURED', 'The CMS sign-in is not set up on this server yet (JWT_SECRET is missing).', 503);
+    exit;
+}
+
 // Unexpected errors: logged in full on the server, answered with a safe message.
 // Database problems say which setting to check (never any password).
 set_exception_handler(static function (\Throwable $error): void {

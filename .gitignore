@@ -33,3 +33,6 @@ omni-platform.code-workspace
 
 # Pictures uploaded through the CMS (live on the server only)
 backend/uploads/
+
+# Per-site CMS sign-in secrets used when building deploy zips
+.deploy/
