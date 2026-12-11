@@ -35,7 +35,8 @@ export default function RootLayout({ children }) {
             __html: `(function(){var d=document.documentElement;if(location.pathname.indexOf('/admin')===0)return;d.classList.add('copy-pending');window.__copyReveal=function(){d.classList.remove('copy-pending')};setTimeout(window.__copyReveal,1500);try{window.__copyRequest=fetch('/api/v1/public/copy',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}catch(e){window.__copyReveal()}})();`,
           }}
         />
-        {/* Google tag (gtag.js) */}
+        {/* Google tag (gtag.js): Analytics (G-) and Google Ads (AW-), the same
+            IDs as the previous site so tracking continues. */}
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-79ZY9E2BQN"></script>
         <script
           dangerouslySetInnerHTML={{
@@ -45,6 +46,7 @@ export default function RootLayout({ children }) {
               gtag('js', new Date());
 
               gtag('config', 'G-79ZY9E2BQN');
+              gtag('config', 'AW-11165704673');
             `,
           }}
         />
