@@ -144,6 +144,16 @@ a:hover .hx-link span {
   line-height: 1.6;
 }
 
+/* Phones: the heading takes the full width and the link goes underneath,
+   instead of squeezing the text into half the screen. */
+@media (max-width: 720px) {
+  .hx-head--split {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+}
+
 .hx-head--center {
   margin-bottom: 1.75rem;
   text-align: center;
