@@ -56,18 +56,16 @@ export const navMenu = [
   {
     label: 'Industries',
     tagline: 'Sector expertise for modern customer operations',
-    overviewHref: '/industries',
-    overviewLabel: 'Industries Overview',
     items: [
       { label: 'Education', desc: 'Admissions, learner support, enrolment, and operations.', href: '/industries/education', icon: industryIcons.education },
       { label: 'Healthcare & Health-Tech', desc: 'Member services, scheduling, eligibility, and navigation.', href: '/industries/health', icon: industryIcons.health },
       { label: 'Financial Services & Insurance', desc: 'KYC, collections, claims, servicing, and disputes.', href: '/industries/financial-services', icon: industryIcons['financial-services'] },
       { label: 'Technology, AI & SaaS', desc: 'Product support, onboarding, and technical success.', href: '/industries/technology', icon: industryIcons.technology },
       { label: 'Retail & E-commerce', desc: 'Orders, returns, loyalty, and marketplace operations.', href: '/industries/retail-ecommerce', icon: industryIcons['retail-ecommerce'] },
-      { label: 'Telecommunications', desc: 'Tiered support, retention, onboarding, and operations.', href: '/industries/technology', icon: industryIcons.technology },
-      { label: 'Government & Public Sector', desc: 'Citizen services and secure public operations.', href: '/solutions/business-process-outsourcing', icon: industryIcons.insurance },
+      { label: 'Telecommunications', desc: 'Tiered support, retention, onboarding, and operations.', href: '/industries/telecommunications', icon: industryIcons.technology },
+      { label: 'Government & Public Sector', desc: 'Citizen services and secure public operations.', href: '/industries/government-public-sector', icon: industryIcons.insurance },
       { label: 'Travel & Hospitality', desc: 'Reservations, disruption recovery, and loyalty.', href: '/industries/travel-hospitality', icon: industryIcons['travel-hospitality'] },
-      { label: 'Media, Sports & Entertainment', desc: 'Audience engagement and campaign support.', href: '/industries', icon: industryIcons.technology },
+      { label: 'Media, Sports & Entertainment', desc: 'Audience engagement and campaign support.', href: '/industries/media-entertainment', icon: industryIcons.technology },
     ],
   },
 ]

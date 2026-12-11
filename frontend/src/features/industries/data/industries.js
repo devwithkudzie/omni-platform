@@ -335,6 +335,148 @@ const industryPagesRaw = {
       ...sharedTrust,
     },
   },
+  // Added December 2026; first-draft copy for Emma to refine in the CMS.
+  'government-public-sector': {
+    title: 'Government & Public Sector',
+    subtitle: 'Responsive, secure citizen services at the scale the public expects.',
+    image: '/home/visuals/government.png',
+    icon: industryIcons.insurance,
+    seoDescription:
+      'Citizen contact centres, public information lines, case and application processing, and secure back-office support for government departments, agencies, and public bodies.',
+    intro: {
+      heading: 'Citizen Services That Stay Responsive Under Pressure',
+      body:
+        'Public services face rising demand, tight budgets, and citizens who expect the same ease they get from private brands. We help departments, agencies, and public bodies answer faster, process cases accurately, and keep every interaction secure and accountable.',
+      outcomes: [
+        ['Shorter waiting times', 'for citizens contacting helplines and service centres.'],
+        ['Accurate case handling', 'with structured workflows and documented decisions.'],
+        ['Surge-ready capacity', 'for registrations, deadlines, campaigns, and emergencies.'],
+        ['Transparent performance', 'through regular reporting against agreed service levels.'],
+      ],
+    },
+    offerings: {
+      heading: 'Core Public Sector Capabilities',
+      subheading: 'Managed services for ministries, local authorities, agencies, and state-owned enterprises.',
+      items: [
+        ['Citizen Contact', 'Citizen Contact Centres', 'Answer public enquiries across voice, email, chat, WhatsApp, and social channels with trained, scripted teams.', ['Information lines for programmes and public services.', 'Multilingual support for diverse communities.', 'Clear escalation routes to your officials.']],
+        ['Processing', 'Applications and Case Processing', 'Handle forms, applications, and records accurately so citizens get decisions on time.', ['Data capture and verification of submissions.', 'Document checks against defined criteria.', 'Status updates that reduce repeat calls.']],
+        ['Surge Support', 'Campaign and Emergency Response Lines', 'Stand up extra capacity quickly for registrations, deadlines, public health drives, and emergencies.', ['Rapid onboarding of trained agents.', 'Approved scripts and FAQs from day one.', 'Daily reporting while demand peaks.']],
+        ['Digital Services', 'Digital Self-Service and AI Assistance', 'Help citizens find answers online and free your staff for complex cases.', ['Chatbots and WhatsApp assistants for common questions.', 'Knowledge bases kept current with policy changes.', 'Smooth hand-off from automation to people.']],
+        ['Governance', 'Data Protection and Compliance', 'Operate within strict privacy, security, and accountability requirements.', ['Role-based access to citizen records.', 'Audit trails for every interaction and decision.', 'Processes aligned to public sector data rules.']],
+        ['Insight', 'Service Performance Reporting', 'Give leaders a clear view of demand, quality, and outcomes across every channel.', ['Dashboards on volumes, wait times, and resolution.', 'Themes behind complaints and repeat contact.', 'Recommendations to improve services over time.']],
+      ],
+    },
+    differentiators: [
+      ['Accountable Delivery', 'Named owners, agreed service levels, and regular reviews with your team.'],
+      ['Secure by Design', 'Controls built around citizen data from the first day of service.'],
+      ['Scalable Capacity', 'Grow or reduce teams as programmes, seasons, and budgets change.'],
+      ['Local Understanding', 'Teams who understand the communities and languages you serve.'],
+    ],
+    trust: {
+      heading: 'Built for Services the Public Depends On',
+      description:
+        'From information lines to case processing, we deliver the consistency, security, and transparency that citizens and oversight bodies expect.',
+      stats: [['Multi-channel', 'Voice, email, chat, WhatsApp, and social'], ['Surge-ready', 'Extra capacity for peaks and emergencies'], ['Audit-ready', 'Traceable processes and reporting']],
+      ctaTitle: 'Improve the citizen experience your service delivers',
+      ctaText:
+        'Share your service, volumes, and timelines. We will map a practical, secure delivery model for your department or agency.',
+      ...sharedTrust,
+    },
+  },
+  'media-entertainment': {
+    title: 'Media, Sports & Entertainment',
+    subtitle: 'Fan and audience support that keeps pace with every launch, match, and premiere.',
+    image: '/home/visuals/media-service.png',
+    icon: industryIcons.technology,
+    seoDescription:
+      'Fan and audience support, ticketing and membership services, subscription care, content moderation, and campaign support for media, sports, and entertainment brands.',
+    intro: {
+      heading: 'Keep Every Fan and Audience Member Engaged',
+      body:
+        'Media, sports, and entertainment brands live on big moments: ticket releases, match days, premieres, and subscription launches. We provide the support teams and digital channels that keep fans happy when demand spikes, and keep them coming back in between.',
+      outcomes: [
+        ['Faster answers on big days', 'with capacity planned around your fixtures and launches.'],
+        ['Stronger loyalty', 'through consistent, personal support for fans and subscribers.'],
+        ['Fewer lost sales', 'from ticketing, payment, and access issues resolved quickly.'],
+        ['Safer communities', 'with moderation that protects your brand and audience.'],
+      ],
+    },
+    offerings: {
+      heading: 'Core Media and Entertainment Capabilities',
+      subheading: 'Support for broadcasters, streaming services, publishers, sports clubs, leagues, and event organisers.',
+      items: [
+        ['Fan Support', 'Ticketing and Membership Support', 'Help fans buy, transfer, and use tickets and memberships without friction.', ['Booking, payment, and refund queries.', 'Season ticket and membership renewals.', 'Event-day support for access issues.']],
+        ['Subscriptions', 'Subscriber Care and Retention', 'Support streaming, pay-TV, and digital subscribers through sign-up, billing, and renewals.', ['Account, billing, and device troubleshooting.', 'Save and win-back conversations.', 'Onboarding that reduces early cancellations.']],
+        ['Engagement', 'Social and Community Management', 'Respond to fans where they already talk: social media, chat, and messaging apps.', ['Real-time social response during live events.', 'Community management for fan groups.', 'Feedback captured for your marketing team.']],
+        ['Trust and Safety', 'Content Moderation', 'Keep comments, communities, and user-generated content safe and on-brand.', ['Review against your community guidelines.', 'Escalation of harmful or legal-risk content.', 'Coverage that follows your audience time zones.']],
+        ['Campaigns', 'Campaign and Launch Support', 'Add trained capacity for launches, promotions, competitions, and partner campaigns.', ['Inbound and outbound campaign teams.', 'Competition and promotion administration.', 'Lead and sponsor enquiry handling.']],
+        ['Insight', 'Audience Insight and Reporting', 'Turn every conversation into insight about what fans and audiences want.', ['Trends on questions, complaints, and sentiment.', 'Peak-demand analysis for future events.', 'Dashboards for marketing and operations teams.']],
+      ],
+    },
+    differentiators: [
+      ['Built for Peaks', 'Capacity planned around your fixtures, releases, and campaign calendar.'],
+      ['Omnichannel by Default', 'Voice, chat, email, social, and messaging apps in one team.'],
+      ['Brand-Aligned Teams', 'Agents trained to speak in your voice and know your content.'],
+      ['Insight You Can Use', 'Feedback from fans turned into clear actions for your teams.'],
+    ],
+    trust: {
+      heading: 'Support Fans Remember for the Right Reasons',
+      description:
+        'From ticket releases to live broadcasts, we help your audience get answers quickly so they stay focused on the experience you created.',
+      stats: [['24/7', 'Coverage options for live events'], ['Omnichannel', 'Voice, chat, social, and messaging'], ['Peak-ready', 'Capacity for launches and match days']],
+      ctaTitle: 'Plan support for your next big moment',
+      ctaText:
+        'Tell us about your season, launch, or event calendar. We will map a support model that scales with your audience.',
+      ...sharedTrust,
+    },
+  },
+  telecommunications: {
+    title: 'Telecommunications',
+    subtitle: 'Customer care and technical support that keeps subscribers connected and loyal.',
+    image: '/home/visuals/ai-globe.png',
+    icon: industryIcons.technology,
+    seoDescription:
+      'Tiered technical support, subscriber care, billing support, onboarding and activation, retention, and back-office operations for mobile, fixed, and internet service providers.',
+    intro: {
+      heading: 'Reduce Churn With Support That Resolves the First Time',
+      body:
+        'Subscribers judge their network on every interaction: a bill query, a dropped connection, a new SIM, or a fibre installation. We help mobile, fixed, and internet providers resolve issues quickly, onboard customers smoothly, and keep more of the customers they work hard to win.',
+      outcomes: [
+        ['Higher first-contact resolution', 'through trained, tiered technical teams.'],
+        ['Lower churn', 'with proactive retention and save conversations.'],
+        ['Faster activations', 'for new lines, devices, and installations.'],
+        ['Fewer billing escalations', 'with clear explanations and accurate account handling.'],
+      ],
+    },
+    offerings: {
+      heading: 'Core Telecommunications Capabilities',
+      subheading: 'Managed services for mobile operators, internet and fibre providers, MVNOs, and resellers.',
+      items: [
+        ['Technical Support', 'Tiered Technical Support', 'Resolve connectivity, device, and service issues across Tier 1 and Tier 2 support.', ['Network, data, and device troubleshooting.', 'Fault logging and field-team dispatch.', 'Clear escalation to your engineering teams.']],
+        ['Customer Care', 'Subscriber Care and Billing Support', 'Handle account, billing, and plan questions accurately across every channel.', ['Bill explanations and payment support.', 'Plan changes, bundles, and top-ups.', 'Complaint handling to agreed standards.']],
+        ['Onboarding', 'Activation and Onboarding', 'Get new customers connected quickly and confidently.', ['SIM, eSIM, and number porting support.', 'Installation booking and follow-up.', 'Welcome calls that set customers up for success.']],
+        ['Retention', 'Retention and Upgrades', 'Keep valuable subscribers and grow their spend.', ['Save teams for cancellation requests.', 'Contract renewal and upgrade campaigns.', 'Win-back campaigns for recent leavers.']],
+        ['Back Office', 'Back-Office Operations', 'Process orders, records, and compliance tasks accurately behind the scenes.', ['Order processing and provisioning support.', 'Customer registration and KYC checks.', 'Data cleansing and account maintenance.']],
+        ['Insight', 'Customer Experience Analytics', 'Find the issues driving calls and churn, and fix them at the source.', ['Root-cause analysis on repeat contacts.', 'Quality monitoring across every channel.', 'Dashboards for care and network teams.']],
+      ],
+    },
+    differentiators: [
+      ['Sector Experience', 'Teams who understand networks, devices, billing, and regulation.'],
+      ['Resolution-Focused', 'Measured on fixing issues, not just answering calls.'],
+      ['Scalable Operations', 'Capacity for launches, outages, and seasonal peaks.'],
+      ['AI-Enabled Support', 'Self-service and agent assistance that speed up every answer.'],
+    ],
+    trust: {
+      heading: 'Built for Networks That Never Switch Off',
+      description:
+        'From activation to renewal, we help telecommunications providers deliver the reliable, responsive service that keeps subscribers loyal.',
+      stats: [['24/7', 'Subscriber and technical support'], ['Tiered', 'Tier 1 and Tier 2 technical teams'], ['Omnichannel', 'Voice, chat, WhatsApp, and email']],
+      ctaTitle: 'Keep more of the subscribers you win',
+      ctaText:
+        'Share your channels, volumes, and churn goals. We will map a support model that improves resolution and retention.',
+      ...sharedTrust,
+    },
+  },
 }
 
 const industryEngagement = [
@@ -359,6 +501,9 @@ const industrySecondaryImages = {
   technology: '/home/omni-em.jpeg',
   'retail-ecommerce': '/home/associates.jpg',
   'travel-hospitality': '/home/contact-center.jpg',
+  'government-public-sector': '/home/visuals/bpo-service.png',
+  'media-entertainment': '/home/omni-em.jpeg',
+  telecommunications: '/home/contact-center.jpg',
 }
 
 const industryIllustrations = {
@@ -369,6 +514,9 @@ const industryIllustrations = {
   technology: '/illustrations/ai-technology.svg',
   'retail-ecommerce': '/illustrations/customer-experience.svg',
   'travel-hospitality': '/illustrations/customer-experience.svg',
+  'government-public-sector': '/illustrations/business-process.svg',
+  'media-entertainment': '/illustrations/customer-experience.svg',
+  telecommunications: '/illustrations/customer-experience.svg',
 }
 
 export const industryPages = Object.fromEntries(
@@ -379,7 +527,6 @@ export const industryPages = Object.fromEntries(
       slug,
       href: `/industries/${slug}`,
       parentTitle: 'Industries',
-      parentHref: '/industries',
       categorySlug: 'industries',
       secondaryImage: industrySecondaryImages[slug] || page.image,
       illustration: industryIllustrations[slug],

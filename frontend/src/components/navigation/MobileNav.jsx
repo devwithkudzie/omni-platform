@@ -108,7 +108,9 @@ export default function MobileNav() {
 
                 {open ? (
                   <div className="mobile-accordion__panel">
-                    {renderLink({ label: group.overviewLabel || `${group.label} overview`, desc: group.tagline, href: group.overviewHref }, 'mobile-link mobile-link--overview')}
+                    {group.overviewHref
+                      ? renderLink({ label: group.overviewLabel || `${group.label} overview`, desc: group.tagline, href: group.overviewHref }, 'mobile-link mobile-link--overview')
+                      : null}
                     {group.items.map((item) => {
                       if (!item.children?.length) return renderLink(item)
 

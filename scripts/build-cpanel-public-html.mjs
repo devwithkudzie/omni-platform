@@ -64,6 +64,8 @@ const htaccess = `Options -MultiViews
 # mod_alias, so it applies even if cms/ has its own rewrite rules.
 RedirectMatch 404 ^/cms/(admin|api/admin|api/src|cron|migrations|scripts|vendor|PHPMailer|social|content)(/.*)?$
 RedirectMatch 404 ^/cms/[^/]+\\.(php|phtml|json|lock|ini|sql|md|txt|log)$
+# The Industries overview page was removed; the menu lists each industry.
+RedirectMatch 301 ^/industries/?$ /
 
 RewriteEngine On
 

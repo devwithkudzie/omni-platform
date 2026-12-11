@@ -52,7 +52,7 @@ export function industryConfig(page) {
   return solutionChildConfig(
     { ...page, focusLabel: 'Capability' },
     {
-      breadcrumbs: [{ label: 'Industries', href: '/industries' }, { label: page.title }],
+      breadcrumbs: [{ label: 'Industries' }, { label: page.title }],
       related,
       relatedEyebrow: 'Related industries',
       relatedHeading: 'Other sectors we support',
@@ -84,7 +84,6 @@ export function landingCopyPages() {
   }))
 
   const industries = [
-    { id: '/industries', label: 'Industries overview', group: 'Industries', build: () => industryIndexConfig() },
     ...Object.values(industryPages).map((page) => ({
       id: page.href,
       label: page.title,

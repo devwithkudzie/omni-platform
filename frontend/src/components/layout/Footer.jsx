@@ -23,7 +23,9 @@ const footerColumns = [
       ['Financial Services', '/industries/financial-services'],
       ['Technology & AI', '/industries/technology'],
       ['Retail & Ecommerce', '/industries/retail-ecommerce'],
-      ['Government & Public Sector', '/solutions/business-process-outsourcing'],
+      ['Telecommunications', '/industries/telecommunications'],
+      ['Government & Public Sector', '/industries/government-public-sector'],
+      ['Media, Sports & Entertainment', '/industries/media-entertainment'],
     ],
   },
   {

@@ -27,7 +27,7 @@ const headerCtas = {
 
 function groupContainsPath(group, pathname) {
   if (!group || pathname === '/') return false
-  const hrefs = [group.overviewHref]
+  const hrefs = group.overviewHref ? [group.overviewHref] : []
   group.items.forEach((item) => {
     hrefs.push(item.href)
     item.children?.forEach((child) => hrefs.push(child.href))
@@ -177,7 +177,9 @@ export default function Header() {
               <p>{openGroup.tagline}</p>
               <h2>{openGroup.label}</h2>
             </div>
-            <Link href={openGroup.overviewHref} onClick={closeMenu}>{openGroup.overviewLabel || 'Overview'} →</Link>
+            {openGroup.overviewHref ? (
+              <Link href={openGroup.overviewHref} onClick={closeMenu}>{openGroup.overviewLabel || 'Overview'} →</Link>
+            ) : null}
           </div>
 
           {openGroup.items.some((item) => item.children?.length) ? (
